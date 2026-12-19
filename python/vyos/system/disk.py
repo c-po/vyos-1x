@@ -59,6 +59,18 @@ def find_persistence() -> str:
     return ''
 
 
+def find_persistence_device() -> str:
+    """Find the block device holding persistence storage
+
+    Returns:
+        str: Device path (a partition or a RAID set), Empty if not found
+    """
+    for partition in disk_partitions():
+        if partition.mountpoint.endswith('/persistence'):
+            return partition.device
+    return ''
+
+
 def parttable_create(drive_path: str, root_size: int) -> None:
     """Create a hybrid MBR/GPT partition table
     0-2047 first sectors are free
